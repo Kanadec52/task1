@@ -18,9 +18,9 @@ public interface TodoRepository {
 
     Meeting addMeeting(Meeting meeting);
 
-    Event update(String id, Event event);
+//    Event update(String id, Event event);
 
     boolean deleteById(String id);
 
-    Optional<Event> getById(String id);
+//    Optional<Event> getById(String id);
 }
