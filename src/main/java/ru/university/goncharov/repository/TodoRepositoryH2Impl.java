@@ -4,6 +4,7 @@ import ru.university.goncharov.model.Birthday;
 import ru.university.goncharov.model.Event;
 import ru.university.goncharov.model.Meeting;
 
+import java.lang.reflect.Type;
 import java.sql.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -223,5 +224,55 @@ public class TodoRepositoryH2Impl implements TodoRepository {
         }
         throw new IllegalArgumentException("Неизвестный тип события");
     }
+
+    @Override
+    public Event update(String id, Event event) {
+        String sql = """
+                UPDATE events
+                SET event_date = ?,
+                    description = ?,
+                    name = ?,
+                    time_birth = ?,
+                    gift = ?,
+                    interlocutor = ?,
+                    start_time = ?
+                    WHERE id = ?; 
+                    
+                
+        """;
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setDate(1, Date.valueOf(event.getDate()));
+            pstmt.setString(2, event.getDescription());
+            pstmt.setString(8, id);
+
+            if (event instanceof Birthday birthday){
+                pstmt.setString(3, birthday.getName());
+                pstmt.setTime(4, Time.valueOf(birthday.getTime()));
+                pstmt.setString(5, birthday.getGift());
+
+                pstmt.setNull(6, Types.VARCHAR);
+                pstmt.setNull(7, Types.TIME);
+
+            }else if (event instanceof Meeting meeting){
+                pstmt.setNull(3, Types.VARCHAR);
+                pstmt.setNull(4, Types.TIME);
+                pstmt.setNull(5, Types.VARCHAR);
+                pstmt.setString(6, meeting.getInterlocutor());
+                pstmt.setTime(7, Time.valueOf(meeting.getStartTime()));
+
+            }else{
+                throw new IllegalArgumentException("неизветсный тип события");
+            }
+            pstmt.executeUpdate();
+            event.setId(id);
+            return event;
+        }catch (SQLException e) {
+            throw new RuntimeException("Не удалось обновить событие", e);
+        }
+    }
+
+
 
 }
