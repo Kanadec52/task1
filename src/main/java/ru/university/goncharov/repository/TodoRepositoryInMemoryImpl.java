@@ -34,19 +34,19 @@ public class TodoRepositoryInMemoryImpl implements TodoRepository {
         return meeting;
     }
 
-//    @Override
-//    public Event update(String id, Event event) {
-//        for (int i = 0; i < events.size(); i++){
-//            if (events.get(i).getId().equals(id)){
-//
-//                events.set(i, event);
-//                return event;
-//            }
-//        }
-//        throw new IllegalArgumentException(
-//                "Событие с ID " + id + " не найдено"
-//        );
-//    }
+    @Override
+    public Event update(String id, Event event) {
+        for (int i = 0; i < events.size(); i++){
+            if (events.get(i).getId().equals(id)){
+
+                events.set(i, event);
+                return event;
+            }
+        }
+        throw new IllegalArgumentException(
+                "Событие с ID " + id + " не найдено"
+        );
+    }
 
 
     @Override
@@ -54,13 +54,13 @@ public class TodoRepositoryInMemoryImpl implements TodoRepository {
         return events.removeIf(event -> event.getId().equals(id));
     }
 
-//    @Override
-//    public Optional<Event> getById(String id) {
-//        for (Event event : events) {
-//            if (event.getId().equals(id)) {
-//                return Optional.of(event);
-//            }
-//        }
-//        return Optional.empty();
-//    }
+    @Override
+    public Optional<Event> getById(String id) {
+        for (Event event : events) {
+            if (event.getId().equals(id)) {
+                return Optional.of(event);
+            }
+        }
+        return Optional.empty();
+    }
 }

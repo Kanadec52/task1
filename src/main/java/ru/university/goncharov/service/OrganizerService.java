@@ -67,7 +67,7 @@ public class OrganizerService {
         return repository.deleteById(id);
     }
 
-    public Optional<Event> getEventById(String id) {
+    public Optional<Event> getById(String id) {
 
         if (id == null || id.isBlank()) {
             return Optional.empty();

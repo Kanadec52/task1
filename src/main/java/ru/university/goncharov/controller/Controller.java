@@ -161,7 +161,7 @@ public class Controller {
         private void getByID() {
             System.out.println("Выберите ID события, которое хотите увидеть");
             String id = scan.nextLine();
-            Optional<Event> optionalEvent =  organizerService.getEventById(id);
+            Optional<Event> optionalEvent =  organizerService.getById(id);
             if (optionalEvent.isEmpty()) {
                 System.out.println("События с индексом " + id + " нет");
                 return;
@@ -189,7 +189,7 @@ public class Controller {
             try {
 
 
-                Optional<Event> optionalEvent = organizerService.getEventById(id);
+                Optional<Event> optionalEvent = organizerService.getById(id);
                 if (optionalEvent.isEmpty()){
                     System.out.println("События с индексом " + id + " нет");
                     return;
