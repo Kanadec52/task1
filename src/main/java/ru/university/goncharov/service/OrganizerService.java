@@ -4,6 +4,7 @@ package ru.university.goncharov.service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.stereotype.Service;
 import ru.university.goncharov.exception.EventDescriptionException;
 import ru.university.goncharov.exception.EventNotFoundException;
 import ru.university.goncharov.model.Birthday;
@@ -12,6 +13,7 @@ import ru.university.goncharov.model.Event;
 import ru.university.goncharov.model.Meeting;
 import ru.university.goncharov.repository.TodoRepository;
 
+@Service
 public class OrganizerService {
 
     private final TodoRepository repository;

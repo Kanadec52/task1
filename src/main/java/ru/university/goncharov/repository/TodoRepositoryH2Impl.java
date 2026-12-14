@@ -1,10 +1,12 @@
 package ru.university.goncharov.repository;
 
+
+import org.springframework.stereotype.Repository;
 import ru.university.goncharov.model.Birthday;
 import ru.university.goncharov.model.Event;
 import ru.university.goncharov.model.Meeting;
 
-import java.lang.reflect.Type;
+
 import java.sql.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -12,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class TodoRepositoryH2Impl implements TodoRepository {
 
     private String url = "jdbc:h2:file:./data/events_db";

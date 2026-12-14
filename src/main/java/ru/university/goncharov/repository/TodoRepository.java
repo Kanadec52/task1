@@ -10,7 +10,7 @@ import java.util.Optional;
 
 public interface TodoRepository {
 
-    List<Event> getAll();
+    List<Event> getAll();//1
 
     Event addEvent(Event event);
 
@@ -20,7 +20,7 @@ public interface TodoRepository {
 
     Event update(String id, Event event);
 
-    boolean deleteById(String id);
+    boolean deleteById(String id);//3
 
-    Optional<Event> getById(String id);
+    Optional<Event> getById(String id);//2
 }

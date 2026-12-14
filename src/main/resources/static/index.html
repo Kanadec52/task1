@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#51447f">
+  <title>Evently — Органайзер событий</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <a class="brand" href="#" data-page="dashboard"><span class="brand-icon">E</span><span>Evently</span></a>
+    <div class="sidebar-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav class="navigation">
+      <a href="#" class="nav-link active" data-page="dashboard"><span>⌂</span> Главная</a>
+      <a href="#" class="nav-link" data-page="events"><span>▤</span> Все события</a>
+
+    </nav>
+    <div class="sidebar-footer"><i class="status-dot"></i> Органайзер активен <span class="version">v1.0</span></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><div class="breadcrumb">Рабочее пространство / <span id="crumb">Главная</span></div><h1 id="page-title">Главная</h1></div>
+      <div class="topbar-right"><span class="date-label" id="today"></span><div class="user-avatar">ME</div></div>
+    </header>
+
+    <section id="dashboard-page" class="page">
+      <section class="welcome-section">
+        <div><span class="eyebrow">ВАШ ЛИЧНЫЙ ПОМОЩНИК</span>
+          <h2>Все важные моменты<br>в одном месте.</h2>
+          <p>Планируйте встречи, не забывайте о днях рождения и держите свои дела под контролем.</p>
+          <button class="primary-button light-button" data-action="new-event">＋ Создать событие</button>
+        </div>
+        <div class="welcome-decoration"><div class="calendar-art"><div class="calendar-top"></div><strong>14</strong><span>ВАЖНЫЙ ДЕНЬ</span><i>✦</i></div></div>
+      </section>
+      <section class="statistics">
+        <div class="section-heading"><div><span class="eyebrow">ОБЗОР</span><h2>Ваша активность</h2></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">▤</div><span class="stat-label">Всего событий</span><strong id="total-count">—</strong><span class="stat-description">Все запланированные события</span></article>
+          <article class="stat-card"><div class="stat-icon blue">♡</div><span class="stat-label">Дни рождения</span><strong id="birthday-count">—</strong><span class="stat-description">Особенные даты близких</span></article>
+          <article class="stat-card"><div class="stat-icon orange">◷</div><span class="stat-label">Встречи</span><strong id="meeting-count">—</strong><span class="stat-description">Запланированные встречи</span></article>
+        </div>
+      </section>
+      <section class="management-section">
+        <div class="section-heading"><div><span class="eyebrow">БЫСТРЫЙ ДОСТУП</span><h2>Управление событиями</h2></div></div>
+        <div class="management-grid">
+          <article class="management-card"><div class="management-icon purple">▤</div><h3>Все события</h3><p>Просматривайте и редактируйте полный список ваших событий.</p><a href="#" class="card-link" data-page="events">Открыть раздел →</a></article>
+          <article class="management-card"><div class="management-icon blue">♡</div><h3>Дни рождения</h3><p>Храните даты рождения, время и идеи подарков.</p><a href="#" class="card-link" data-page="birthdays">Открыть раздел →</a></article>
+          <article class="management-card"><div class="management-icon orange">◷</div><h3>Встречи</h3><p>Планируйте встречи и сохраняйте информацию о собеседниках.</p><a href="#" class="card-link" data-page="meetings">Открыть раздел →</a></article>
+        </div>
+      </section>
+    </section>
+
+    <section id="events-page" class="page hidden">
+      <div class="section-heading"><div><span class="eyebrow">ВАШ КАЛЕНДАРЬ</span><h2 id="list-heading">Все события</h2></div><button class="primary-button" data-action="new-event">＋ Добавить событие</button></div>
+      <div class="toolbar"><input id="search" type="search" placeholder="Поиск по описанию, имени или дате…"><select id="sort"><option value="asc">Сначала ближайшие</option><option value="desc">Сначала поздние</option></select></div>
+      <div class="table-container"><table class="event-table"><thead><tr><th>ТИП</th><th>СОБЫТИЕ</th><th>ДАТА</th><th>ВРЕМЯ</th><th>ДЕТАЛИ</th><th>ДЕЙСТВИЯ</th></tr></thead><tbody id="events-body"><tr><td colspan="6" class="empty-state">Загрузка событий…</td></tr></tbody></table></div>
+    </section>
+
+    <footer class="footer"><span>Evently © 2026</span><span>Органайзер личных событий</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="modal">
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-heading"><div><span class="eyebrow">СОБЫТИЕ</span><h2 id="modal-title">Новое событие</h2></div><button class="icon-button" id="close-modal" aria-label="Закрыть">×</button></div>
+    <form id="event-form">
+      <input type="hidden" id="event-id">
+      <div class="form-group"><label for="event-type">Тип события</label><select id="event-type"><option value="BIRTHDAY">День рождения</option><option value="MEETING">Встреча</option></select></div>
+      <div class="form-grid">
+        <div class="form-group"><label for="event-date">Дата</label><input id="event-date" type="date" required></div>
+        <div class="form-group"><label for="event-time">Время</label><input id="event-time" type="time" required></div>
+      </div>
+      <div class="form-group"><label for="event-description">Описание</label><textarea id="event-description" rows="2" placeholder="Кратко опишите событие"></textarea></div>
+      <div class="form-group" id="birthday-name-group"><label for="birthday-name">Имя именинника</label><input id="birthday-name" maxlength="36" placeholder="Например, Анна"></div>
+      <div class="form-group hidden" id="meeting-person-group"><label for="meeting-person">С кем встреча</label><input id="meeting-person" maxlength="64" placeholder="Имя собеседника"></div>
+      <div class="form-group" id="gift-group"><label for="event-gift">Идея подарка</label><input id="event-gift" maxlength="64" placeholder="Например, книга"></div>
+      <div class="form-actions"><button type="button" class="cancel-button" id="cancel-modal">Отмена</button><button type="submit" class="primary-button" id="save-button">Сохранить событие</button></div>
+      <p class="form-error hidden" id="form-error"></p>
+    </form>
+  </section>
+</div>
+<div class="toast hidden" id="toast"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>
