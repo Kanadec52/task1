@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Событие — Evently</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .event-details { width: min(620px, 100%); background: white; padding: 26px;
+      border: 1px solid var(--border); border-radius: 16px; overflow-wrap: anywhere; }
+    .event-details h2 { margin: 16px 0; font-size: 21px; line-height: 1.4; white-space: pre-wrap; }
+    .event-details dl { margin: 0; }
+    .event-details dl div { display: grid; grid-template-columns: 40% 1fr;
+      gap: 12px; padding: 15px 0; border-top: 1px solid var(--border); }
+    .event-details dt { color: var(--muted); }
+    .event-details dd { margin: 0; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <a class="brand" href="/events/all"><span class="brand-icon">E</span> Evently</a>
+    <div class="sidebar-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav class="navigation">
+      <a class="nav-link" href="/events/all"><span aria-hidden="true">▤</span> Все события</a>
+    </nav>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb"><a href="/events/all">← Все события</a></div>
+        <h1>Детали события</h1>
+      </div>
+    </header>
+    <p class="event-details" th:if="${event == null}">Событие не найдено.</p>
+    <article class="event-details" th:if="${event != null}"
+             th:with="birthday=${event instanceof T(ru.university.goncharov.model.Birthday)},
+                      time=${birthday ? event.time : event.startTime}">
+      <span class="type-badge" th:classappend="${!birthday} ? 'meeting'"
+            th:text="${birthday ? 'День рождения' : 'Встреча'}"></span>
+      <h2 th:text="${#strings.isEmpty(event.description) ? 'Без описания' : event.description}"></h2>
+      <dl>
+        <div>
+          <dt th:text="${birthday ? 'Именинник' : 'С кем встреча'}"></dt>
+          <dd th:text="${birthday ? event.name : event.interlocutor}"></dd>
+        </div>
+        <div>
+          <dt>Дата</dt>
+          <dd th:text="${#temporals.format(event.date, 'dd.MM.yyyy')}"></dd>
+        </div>
+        <div>
+          <dt th:text="${birthday ? 'Время рождения' : 'Начало встречи'}"></dt>
+          <dd th:text="${time != null ? #temporals.format(time, 'HH:mm') : 'Не указано'}"></dd>
+        </div>
+        <div th:if="${birthday}">
+          <dt>Подарок</dt>
+          <dd th:text="${#strings.isEmpty(event.gift) ? 'Не указан' : event.gift}"></dd>
+        </div>
+      </dl>
+    </article>
+  </main>
+</div>
+</body>
+</html>

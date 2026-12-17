@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta th:if="${events == null}" http-equiv="refresh" content="0;url=/events/all">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#51447f">
+  <title>Все события — Evently</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<p th:if="${events == null}"><a href="/events/all">Открыть все события</a></p>
+<div class="app-layout" th:if="${events != null}">
+  <aside class="sidebar">
+    <a class="brand" href="/events/all">
+      <span class="brand-icon">E</span>
+      <span>Evently</span>
+    </a>
+    <div class="sidebar-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav class="navigation">
+      <a class="nav-link active" href="#events-page" aria-current="page">
+        <span aria-hidden="true">▤</span> Все события
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar" style="flex-wrap: wrap; gap: 16px">
+      <div>
+        <div class="breadcrumb">Evently / Органайзер</div>
+        <h1 id="list-heading">Все события</h1>
+        <span class="type-badge" th:text="|Всего: ${#lists.size(events)}|">Всего: 0</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <a class="primary-button" href="/events/birthdays/new">+ Добавить день рождения</a>
+        <a class="primary-button" href="/events/meeting/new">+ Добавить встречу</a>
+      </div>
+    </header>
+
+    <section id="events-page" class="page" aria-labelledby="list-heading">
+      <form class="toolbar" role="search" method="get" action="/events/search">
+        <input type="search" name="id" aria-label="Поиск по ID события"
+               placeholder="Введите ID события" required spellcheck="false">
+        <button class="primary-button" type="submit">Найти</button>
+      </form>
+      <div class="table-container">
+        <table class="event-table" aria-labelledby="list-heading">
+          <thead>
+          <tr>
+            <th scope="col">ТИП</th>
+            <th scope="col">СОБЫТИЕ</th>
+            <th scope="col">ДАТА</th>
+            <th scope="col">ВРЕМЯ</th>
+            <th scope="col">ДЕТАЛИ</th>
+            <th scope="col">ДЕЙСТВИЯ</th>
+          </tr>
+          </thead>
+          <tbody id="events-body">
+          <tr th:if="${#lists.isEmpty(events)}">
+            <td colspan="6" class="empty-state">Событий пока нет.</td>
+          </tr>
+          <tr th:each="event : ${events}"
+              th:with="birthday=${event instanceof T(ru.university.goncharov.model.Birthday)},
+                       time=${birthday ? event.time : event.startTime}">
+            <td>
+              <span class="type-badge" th:classappend="${!birthday} ? 'meeting'"
+                    th:text="${birthday ? 'День рождения' : 'Встреча'}"></span>
+            </td>
+            <td>
+              <a th:href="@{/events/{id}/get(id=${event.id})}" class="card-link"
+                 style="margin-top: 0" th:text="${#strings.isEmpty(event.description) ? 'Подробнее' : event.description}"></a>
+              <div style="margin-top: 6px; font-size: 11px">
+                ID <code style="user-select: all; overflow-wrap: anywhere" th:text="${event.id}"></code>
+              </div>
+            </td>
+            <td th:text="${#temporals.format(event.date, 'dd.MM.yyyy')}"></td>
+            <td th:text="${time != null ? #temporals.format(time, 'HH:mm') : '—'}"></td>
+            <td>
+              <div th:if="${birthday}">
+                <span th:text="${event.name}"></span>
+                <div th:unless="${#strings.isEmpty(event.gift)}" th:text="|Подарок: ${event.gift}|"></div>
+              </div>
+              <span th:unless="${birthday}" th:text="${event.interlocutor}"></span>
+            </td>
+            <td>
+              <a class="action-button edit-button" th:href="@{/events/{id}/edit(id=${event.id})}">Редактировать</a>
+              <form method="post" th:action="@{/events/{id}/delete(id=${event.id})}">
+                <button class="action-button delete-button" type="submit"
+                        th:attr="aria-label=|Удалить событие «${event.description}»|">Удалить</button>
+              </form>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

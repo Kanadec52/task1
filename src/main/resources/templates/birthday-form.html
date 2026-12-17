@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Добавить день рождения — Evently</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <a class="brand" href="/events/all">
+      <span class="brand-icon">E</span>
+      <span>Evently</span>
+    </a>
+    <div class="sidebar-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav class="navigation">
+      <a class="nav-link" href="/events/all"><span aria-hidden="true">▤</span> Все события</a>
+    </nav>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb"><a href="/events/all">← Все события</a></div>
+        <h1>Добавить день рождения</h1>
+      </div>
+    </header>
+    <form class="modal-card" action="/events/birthdays" method="post" style="max-height: none">
+      <div class="form-group">
+        <label for="name">Имя именинника</label>
+        <input id="name" name="name" type="text" maxlength="36" placeholder="Например, Анна" required>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="date">Дата рождения</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+        <div class="form-group">
+          <label for="timeBirth">Время рождения</label>
+          <input id="timeBirth" name="timeBirth" type="time" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="description">Описание события</label>
+        <textarea id="description" name="description" rows="3" maxlength="500"
+                  placeholder="Например, поздравить Анну утром" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="gift">Подарок (необязательно)</label>
+        <input id="gift" name="gift" type="text" maxlength="64" placeholder="Например, билеты в театр">
+      </div>
+      <div class="form-actions">
+        <a class="cancel-button" href="/events/all">Отмена</a>
+        <button class="primary-button" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

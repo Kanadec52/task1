@@ -6,7 +6,7 @@ spring:
     password:
   h2:
     console:
-      enabled: true # веб-консоль БД будет доступна по адресу /h2-console
+      enabled: true
 
 server:
   port: 8081
